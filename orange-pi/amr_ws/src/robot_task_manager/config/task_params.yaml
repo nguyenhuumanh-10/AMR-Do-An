@@ -1,0 +1,99 @@
+# Robot Task Manager - AMR pallet 46/36/30 cm
+# Duoc rut gon tu cau hinh dang chay, khong sua warehouse.yaml / ESP32 / Nav2.
+# Luu y: pallet_width_m=0.46, pallet_inner_width_m=0.36, pallet_depth_m=0.30
+# thuoc config/warehouse.yaml, KHONG khai bao trung trong file nay.
+
+robot_task_manager:
+  ros__parameters:
+    # Khoi dong: van phai nhan /robot_task/start
+    motion_enabled: true
+    startup_auto_empty_enabled: true
+    startup_auto_home_from_top: true
+    demo_assume_empty_warehouse_on_boot: true  # Chi dung neu kho that su trong khi reboot
+    stamped_cmd_vel: false
+
+    # Thoi gian cap nhat sensor va action
+    vision_timeout_s: 0.75
+    scan_timeout_s: 0.80
+    nav_timeout_s: 0.0
+    docking_timeout_s: 75.0
+    supervised_maneuver_max_s: 35.0
+
+    # Kho ao: toa do A11/A21/B11/B21 la dich Nav2 truc tiep.
+    # SLAM mo rong trong luc robot di, khong gui frontier hop.
+    # Kho ao co the dat dich o vung UNKNOWN. Khong dung frontier/replan.
+    warehouse_use_known_free_demo: true
+    warehouse_goal_guided_explore: false  # disabled; legacy param kept for status
+    warehouse_explore_max_steps: 8  # legacy, no dispatch from mission
+    fixed_map_frame: map
+
+    # Nhiem vu: so luot = so pallet hop le duoc freeze sau survey; suc chua kho doc tu warehouse.yaml
+    mission_finish_on_empty_scan: true
+    pick_warehouse_exclusion_radius_m: 0.55
+
+    # Robot / LiDAR / kiem tra hinh hoc
+    front_edge_x_m: 0.15
+    rear_edge_x_m: -0.15
+    frame_half_width_m: 0.10
+    body_half_width_m: 0.139
+    front_corridor_half_width_m: 0.14
+    min_clear_front_m: 0.12
+    front_clearance_operational_enabled: true
+    lidar_temporal_required_scans: 4
+    lidar_temporal_max_spread_m: 0.35
+    rotation_geometry_margin_m: 0.10
+
+    # Pickup: YOLO Lock2 -> LiDAR khe 36cm -> Nav2 / odometry
+    initial_pick_view_standoff_m: 1.10  # first YOLO observation, outside pallet
+    pick_lidar_standoff_m: 0.60  # matches OpenNav pallet_standoff_m (base center to face)
+    pick_lidar_insert_speed_mps: 0.080
+    pick_lidar_acquire_timeout_s: 6.0
+    pick_lidar_wall_margin_m: 0.020
+    pick_rear_post_target_lidar_gap_m: 0.0  # signed LiDAR-to-rear-post-plane axial gap
+    pickup_backout_distance_m: 0.40  # khoang lui theo duong da di, khong ep 0.80
+    demo_retrace_cruise_mps: 0.080  # gioi han ScanGuard hien tai 0.08
+    demo_retrace_lookahead_m: 0.16
+    demo_retrace_angular_max_rad_s: 0.12
+    demo_retrace_accel_mps2: 0.10
+    demo_retrace_goal_tolerance_m: 0.027
+    pick_view_observe_timeout_s: 5.0  # khoi phuc tam nhin tai vi tri hien tai neu can
+    pick_identity_confirm_frames: 3  # goods identity, KHONG yeu cau bbox pallet day du
+    backout_distance_m: 0.50
+    backout_speed_mps: 0.065
+    # Relative IEKF route turns, no DWB or separate Spin action.
+    pickup_left_spin_rad: 1.5707963267948966
+    return_spin_rad: 3.141592653589793
+    pick_fast_spin_rad_s: 0.35
+    require_rear_clearance_confirmation: true  # Chi cho nhanh manual legacy
+
+    # Dung cho docking tha hang vao kho
+    dock_max_v: 0.055
+    dock_max_w: 0.20
+
+    # Gioi han toc do Nav2 (m/s) - GIU NGUYEN gia tri tren robot
+    nav_speed_normal_mps: 0.160
+    nav_speed_pick_approach_mps: 0.150
+    nav_speed_warehouse_mps: 0.140
+
+    # Tim hang: quay tu trai sang phai, loc pallet da giao/nam trong kho
+    survey_right_deg: 45.0
+    search_rotate_enabled: false  # Safety gate duoc rotation_safe() su dung
+    search_step_rad: 0.1745329252
+    search_max_steps: 9
+    search_observe_s: 1.5
+    search_rotation_radius_m: 0.0
+    search_track_tolerance_px: 60.0
+
+
+robot_task_velocity_mux:
+  ros__parameters:
+    stamped_cmd_vel: false
+    nav_topic: /cmd_vel_nav_raw
+    dock_topic: /robot_task/dock_cmd
+    output_topic: /cmd_vel_task_raw
+    mode_timeout_s: 0.35
+    command_timeout_s: 0.25
+
+
+
+

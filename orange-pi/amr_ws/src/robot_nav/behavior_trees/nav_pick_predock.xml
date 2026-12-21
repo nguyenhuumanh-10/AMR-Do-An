@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Outside pallet only: actual docking owns precise entry and finish. -->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <PipelineSequence name="PickPreDockRoute">
+      <RateController hz="2.0">
+        <Fallback name="KeepOrReplanStoragePath">
+          <ReactiveSequence name="CanKeepCurrentStoragePath">
+            <Inverter><GlobalUpdatedGoal/></Inverter>
+            <Inverter><PathExpiringTimer seconds="8.0" path="{path}"/></Inverter>
+            <IsPathValid path="{path}"/>
+          </ReactiveSequence>
+          <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased" server_timeout="2000"/>
+        </Fallback>
+      </RateController>
+      <FollowPath path="{path}" controller_id="FollowPath" goal_checker_id="general_goal_checker" server_timeout="2000"/>
+    </PipelineSequence>
+  </BehaviorTree>
+</root>

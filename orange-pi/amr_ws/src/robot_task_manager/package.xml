@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>robot_task_manager</name>
+  <version>0.1.0</version>
+  <description>
+    AMR pallet mission with Nav2, Vision and warehouse management
+  </description>
+
+  <maintainer email="noreply@example.invalid">AMR Project</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>robot_core</exec_depend>
+  <exec_depend>robot_base_io</exec_depend>
+  <exec_depend>robot_session</exec_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>robot_motion_controller</exec_depend>
+  <exec_depend>robot_warehouse</exec_depend>
+  <exec_depend>robot_nav</exec_depend>
+  <exec_depend>robot_survey</exec_depend>
+  <exec_depend>robot_pallet</exec_depend>
+  <exec_depend>robot_velocity_mux</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

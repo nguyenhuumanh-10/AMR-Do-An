@@ -1,0 +1,80 @@
+# OpenNav DockRobot for the frozen ACTIVE pallet.
+# Only OpenNav owns the dock cmd_vel. ESP32 handles wheel speed PID.
+docking_server:
+  ros__parameters:
+    use_sim_time: false
+    base_frame: base_link
+    fixed_frame: odom
+    odom_topic: /iekf/odom
+    controller_frequency: 20.0
+    initial_perception_timeout: 6.0
+    dock_approach_timeout: 120.0
+    wait_charge_timeout: 0.2
+    max_retries: 0
+    dock_backwards: false
+    dock_prestaging_tolerance: 0.5
+    dock_plugins: ['pallet_dock']
+    dock_database: '/home/orangepi/amr_ws/install/robot_pallet/share/robot_pallet/config/pallet_docks_empty.yaml'
+    pallet_dock:
+      plugin: 'opennav_docking::SimpleChargingDock'
+      use_battery_status: false
+      use_stall_detection: false
+      use_external_detection_pose: true
+      external_detection_timeout: 0.8
+      external_detection_translation_x: 0.0
+      external_detection_translation_y: 0.0
+      external_detection_rotation_roll: 0.0
+      external_detection_rotation_pitch: 0.0
+      external_detection_rotation_yaw: 0.0
+      filter_coef: 0.40
+      docking_threshold: 0.025
+      staging_x_offset: -0.95
+    controller:
+      # Existing default SmoothControlLaw settings for non-pallet docks.
+      k_phi: 3.8
+      k_delta: 1.45
+      beta: 0.7
+      lambda: 2.0
+      v_linear_min: 0.015
+      v_linear_max: 0.080
+      v_angular_max: 0.25
+      slowdown_radius: 0.35
+      use_collision_detection: true
+      costmap_topic: /local_costmap/costmap_raw
+      footprint_topic: /local_costmap/published_footprint
+      transform_tolerance: 0.1
+      projection_time: 3.0
+      simulation_time_step: 0.1
+      dock_collision_threshold: 0.25
+      # Single high-level controller for the selected pallet_dock action.
+      pallet_axis_enabled: true
+      pallet_face_topic: /robot_task/pallet_dock_face
+      pallet_rear_topic: /robot_task/pallet_dock_rear
+      pallet_rear_target_topic: /robot_task/pallet_rear_target_gap
+      pallet_lidar_forward_m: 0.105
+      pallet_rear_target_gap_m: 0.0  # signed axial gap at rear-leg plane; wall-limited target may override
+      pallet_rear_gap_tol_m: 0.005  # 5 mm goal tolerance; verify on hardware
+      pallet_standoff_m: 0.60  # ALIGN->INSERT distance, not an extra Nav2 goal
+      pallet_align_min_face_gap_m: 0.35  # finish lateral/yaw outside
+      pallet_front_edge_m: 0.15  # existing physical base front edge
+      pallet_entry_lateral_tol_m: 0.010  # outside alignment only
+      pallet_entry_yaw_tol_deg: 1.0  # preferred early ALIGN exit; not a mandatory entry gate
+      pallet_retreat_m: 0.22  # bounded distance from actual pre-entry recovery trigger
+      pallet_align_v_mps: 0.080
+      pallet_insert_v_mps: 0.035  # slow after chassis enters
+      pallet_reverse_v_mps: 0.035
+      pallet_align_w_max: 0.14
+      pallet_insert_w_max: 0.10  # restore gentle inside steering
+      pallet_heading_k: 1.8  # restore previous stable heading feedback
+      pallet_lateral_k: 0.98  # actual previous effective gain; no hidden C++ clamp
+      pallet_lookahead_m: 0.18
+      pallet_imu_topic: /imu/data_raw
+      pallet_gyro_damping_k: 0.18
+      pallet_angular_accel_max: 0.25  # previous effective limit
+      pallet_hold_heading_k: 0.65
+      pallet_hold_w_max: 0.035
+      pallet_goal_min_v_mps: 0.010
+      pallet_measurement_alpha: 0.30  # FRONT pose smoothing before latch; lateral-only after latch, once per scan
+      pallet_rear_heading_only_gap_m: 0.16
+      pallet_lateral_tol_m: 0.020  # existing completion configuration unchanged
+      pallet_yaw_tol_deg: 5.0

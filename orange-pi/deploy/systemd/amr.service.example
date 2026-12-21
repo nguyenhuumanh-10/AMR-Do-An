@@ -1,0 +1,27 @@
+
+[Unit]
+Description=Autonomous Mobile Robot Offline System
+After=local-fs.target systemd-udevd.service
+
+[Service]
+Type=simple
+User=orangepi
+WorkingDirectory=/home/orangepi/amr_ws
+
+Environment=HOME=/home/orangepi
+Environment=ROS_LOCALHOST_ONLY=1
+Environment=PYTHONUNBUFFERED=1
+
+ExecStart=/bin/bash /home/orangepi/amr_boot.sh
+
+Restart=no
+KillMode=mixed
+KillSignal=SIGINT
+TimeoutStopSec=45
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+

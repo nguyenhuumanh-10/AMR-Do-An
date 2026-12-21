@@ -1,0 +1,30 @@
+robot_esp32_nav2_bridge:
+  ros__parameters:
+    # Stable USB identity. bridge.launch.py uses the same value by default.
+    port: /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0
+    baud: 115200
+
+    # Final guarded velocity from ScanGuard.
+    cmd_vel_topic: /cmd_vel
+    stamped_cmd_vel: false
+
+    odom_topic: /wheel/odom
+    imu_topic: /imu/data_raw
+
+    odom_frame: odom
+    base_frame: base_footprint
+    imu_frame: imu_link
+
+    max_v: 0.16
+    max_w: 1.20
+
+    # Serial / NAV handshake.
+    nav_send_hz: 20.0
+    nav_retry_s: 0.40
+    sync_query_s: 0.80
+
+    # Parallel high-level target + live Nav2 cmd_vel protocol.
+    task_spin_max_w: 0.020
+    task_spin_alpha: 0.030
+    task_ack_retry_s: 0.25
+    task_ack_timeout_s: 2.0

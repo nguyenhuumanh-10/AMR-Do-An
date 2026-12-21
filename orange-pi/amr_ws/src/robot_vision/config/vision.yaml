@@ -1,0 +1,25 @@
+robot_vision:
+  ros__parameters:
+    # Camera capture and ROS diagnostic preview (preview only on subscribers).
+    camera_device: 0
+    image_width: 640
+    image_height: 480
+    image_hz: 10.0
+    camera_capture_fps: 30.0
+    camera_brightness: 10
+    camera_gamma: 420
+    camera_auto_exposure: 3
+    camera_exposure_dynamic_framerate: 0
+    camera_power_line_frequency: 1
+    jpeg_quality: 75
+
+    # Existing A733 NPU model is FOUR classes internally.
+    # Postprocess ignores marker-red; output only pallet/hang_a/hang_b.
+    model_path: "/home/orangepi/amr_ws/models/amr_best_6_pcq_a733.nb"
+    confidence: 0.35
+    nms_iou: 0.45
+    vpm_timeout_s: 30.0
+    inference_hz: 0.0  # Preserve old speed; may cap after measuring FPS.
+
+    camera_stale_s: 1.0
+    result_stale_s: 2.0

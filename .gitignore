@@ -1,0 +1,35 @@
+# Python / app
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+_internal/
+*.exe
+
+# ROS 2 / Arduino build outputs
+build/
+install/
+log/
+*.elf
+*.bin
+*.o
+*.uf2
+
+# Local files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+*.bak
+*.bkp
+*.zip
+*.tar.gz
+Thumbs.db
+.DS_Store
+~$*

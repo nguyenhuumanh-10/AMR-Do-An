@@ -1,0 +1,644 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="amr">
+
+  <!-- ======================================= -->
+  <!-- THONG SO CHUNG - DON VI MET             -->
+  <!-- ======================================= -->
+
+  <xacro:property name="pi_val" value="3.141592653589793"/>
+
+  <!-- Khung robot: 300 x 200 mm -->
+  <xacro:property name="frame_length" value="0.300"/>
+  <xacro:property name="frame_width" value="0.200"/>
+
+  <!-- Tam de duoi: mat duoi cao 48 mm, day 3 mm -->
+  <xacro:property name="bottom_z" value="0.0495"/>
+  <xacro:property name="bottom_thick" value="0.003"/>
+
+  <!-- Bon tru dung -->
+  <xacro:property name="post_size" value="0.018"/>
+  <xacro:property name="post_height" value="0.187"/>
+  <xacro:property name="post_z" value="0.1445"/>
+
+  <!-- Hai cot truoc lui 90 mm tu mep truoc den tam cot -->
+  <xacro:property name="front_post_inset" value="0.090"/>
+  <xacro:property name="front_post_x"
+    value="${frame_length/2 - front_post_inset}"/>
+
+  <!-- Hai cot sau giu theo mo hinh cu -->
+  <xacro:property name="rear_post_x"
+    value="${-frame_length/2 + post_size/2}"/>
+
+  <xacro:property name="post_y"
+    value="${frame_width/2 - post_size/2}"/>
+
+  <!-- Tam tren day 3 mm, mat tren cao 241 mm -->
+  <xacro:property name="top_z" value="0.2395"/>
+  <xacro:property name="top_thick" value="0.003"/>
+
+  <!-- Lo vuong 145 x 145 mm -->
+  <xacro:property name="hole_length" value="0.145"/>
+  <xacro:property name="hole_width" value="0.145"/>
+
+  <xacro:property name="front_bar_length"
+    value="${(frame_length-hole_length)/2}"/>
+
+  <xacro:property name="side_bar_width"
+    value="${(frame_width-hole_width)/2}"/>
+
+  <xacro:property name="front_bar_x"
+    value="${(frame_length+hole_length)/4}"/>
+
+  <xacro:property name="side_bar_y"
+    value="${(frame_width+hole_width)/4}"/>
+
+  <!-- Ban nang 140 x 140 mm -->
+  <xacro:property name="lift_length" value="0.140"/>
+  <xacro:property name="lift_width" value="0.140"/>
+  <xacro:property name="lift_thick" value="0.010"/>
+  <xacro:property name="lift_z" value="0.240"/>
+  <xacro:property name="lift_stroke" value="0.045"/>
+
+  <!-- Hai banh chu dong -->
+  <xacro:property name="wheel_radius" value="0.0325"/>
+  <xacro:property name="wheel_width" value="0.026"/>
+  <xacro:property name="wheel_y" value="0.126"/>
+  <xacro:property name="wheel_separation" value="0.252"/>
+
+  <!-- Hai banh tu do -->
+  <xacro:property name="caster_radius" value="0.018"/>
+  <xacro:property name="caster_x" value="0.112"/>
+
+  <!-- LiDAR LD14 -->
+  <xacro:property name="lidar_x" value="0.105"/>
+  <xacro:property name="lidar_z" value="0.158"/>
+
+  <!-- Camera OV9726 -->
+  <xacro:property name="camera_x" value="0.155"/>
+  <xacro:property name="camera_z" value="0.225"/>
+
+  <!-- IMU MPU6050 -->
+  <xacro:property name="imu_x" value="-0.045"/>
+  <xacro:property name="imu_y" value="0.060"/>
+  <xacro:property name="imu_z" value="0.070"/>
+
+  <!-- RPY tam thoi, cho xac nhan huong truc IMU that -->
+  <xacro:property name="imu_roll" value="0.0"/>
+  <xacro:property name="imu_pitch" value="0.0"/>
+  <xacro:property name="imu_yaw" value="0.0"/>
+  <!-- ======================================= -->
+  <!-- MAU SAC                                 -->
+  <!-- ======================================= -->
+
+  <material name="gold">
+    <color rgba="0.85 0.66 0.25 1"/>
+  </material>
+
+  <material name="silver">
+    <color rgba="0.65 0.69 0.72 1"/>
+  </material>
+
+  <material name="dark">
+    <color rgba="0.12 0.14 0.16 1"/>
+  </material>
+
+  <material name="wheel_color">
+    <color rgba="0.04 0.04 0.05 1"/>
+  </material>
+
+  <material name="lift_color">
+    <color rgba="0.94 0.76 0.32 1"/>
+  </material>
+
+  <material name="blue_frame">
+    <color rgba="0.05 0.34 0.88 1"/>
+  </material>
+
+  <material name="cylinder_body">
+    <color rgba="0.27 0.29 0.33 1"/>
+  </material>
+
+  <material name="piston_rod">
+    <color rgba="0.82 0.86 0.90 1"/>
+  </material>
+
+  <!-- ======================================= -->
+  <!-- MACRO TAO CHI TIET KHUNG                 -->
+  <!-- ======================================= -->
+
+  <xacro:macro name="box_part"
+    params="part x y z lx ly lz color">
+
+    <visual name="${part}_visual">
+      <origin xyz="${x} ${y} ${z}" rpy="0 0 0"/>
+
+      <geometry>
+        <box size="${lx} ${ly} ${lz}"/>
+      </geometry>
+
+      <material name="${part}_visual_material">
+        <color rgba="${'0.05 0.34 0.88 1' if color == 'blue_frame' else '0.85 0.66 0.25 1'}"/>
+      </material>
+    </visual>
+
+    <collision name="${part}_collision">
+      <origin xyz="${x} ${y} ${z}" rpy="0 0 0"/>
+
+      <geometry>
+        <box size="${lx} ${ly} ${lz}"/>
+      </geometry>
+    </collision>
+
+  </xacro:macro>
+
+  <!-- ======================================= -->
+  <!-- BASE FOOTPRINT                          -->
+  <!-- ======================================= -->
+
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ======================================= -->
+  <!-- KHUNG ROBOT                             -->
+  <!-- ======================================= -->
+
+  <link name="base_link">
+
+    <inertial>
+      <origin xyz="0 0 0.120" rpy="0 0 0"/>
+      <mass value="5.0"/>
+
+      <inertia
+        ixx="0.020"
+        ixy="0"
+        ixz="0"
+        iyy="0.040"
+        iyz="0"
+        izz="0.050"/>
+    </inertial>
+
+    <!-- TAM DE DUOI -->
+
+    <xacro:box_part
+      part="bottom_plate"
+      x="0" y="0" z="${bottom_z}"
+      lx="${frame_length}"
+      ly="${frame_width}"
+      lz="${bottom_thick}"
+      color="gold"/>
+
+    <!-- HAI COT TRUOC -->
+
+    <xacro:box_part
+      part="front_left_post"
+      x="${front_post_x}"
+      y="${post_y}"
+      z="${post_z}"
+      lx="${post_size}"
+      ly="${post_size}"
+      lz="${post_height}"
+      color="blue_frame"/>
+
+    <xacro:box_part
+      part="front_right_post"
+      x="${front_post_x}"
+      y="${-post_y}"
+      z="${post_z}"
+      lx="${post_size}"
+      ly="${post_size}"
+      lz="${post_height}"
+      color="blue_frame"/>
+
+    <!-- HAI COT SAU -->
+
+    <xacro:box_part
+      part="rear_left_post"
+      x="${rear_post_x}"
+      y="${post_y}"
+      z="${post_z}"
+      lx="${post_size}"
+      ly="${post_size}"
+      lz="${post_height}"
+      color="blue_frame"/>
+
+    <xacro:box_part
+      part="rear_right_post"
+      x="${rear_post_x}"
+      y="${-post_y}"
+      z="${post_z}"
+      lx="${post_size}"
+      ly="${post_size}"
+      lz="${post_height}"
+      color="blue_frame"/>
+
+    <!-- =================================== -->
+    <!-- TAM TREN CO LO VUONG 145 X 145 MM   -->
+    <!-- =================================== -->
+
+    <xacro:box_part
+      part="top_front"
+      x="${front_bar_x}"
+      y="0"
+      z="${top_z}"
+      lx="${front_bar_length}"
+      ly="${frame_width}"
+      lz="${top_thick}"
+      color="blue_frame"/>
+
+    <xacro:box_part
+      part="top_rear"
+      x="${-front_bar_x}"
+      y="0"
+      z="${top_z}"
+      lx="${front_bar_length}"
+      ly="${frame_width}"
+      lz="${top_thick}"
+      color="blue_frame"/>
+
+    <xacro:box_part
+      part="top_left"
+      x="0"
+      y="${side_bar_y}"
+      z="${top_z}"
+      lx="${hole_length}"
+      ly="${side_bar_width}"
+      lz="${top_thick}"
+      color="blue_frame"/>
+
+    <xacro:box_part
+      part="top_right"
+      x="0"
+      y="${-side_bar_y}"
+      z="${top_z}"
+      lx="${hole_length}"
+      ly="${side_bar_width}"
+      lz="${top_thick}"
+      color="blue_frame"/>
+
+    <!-- =================================== -->
+    <!-- VO XI LANH CO DINH O TAM XE         -->
+    <!-- =================================== -->
+
+    <visual name="lift_cylinder_barrel_visual">
+      <origin xyz="0 0 0.13475" rpy="0 0 0"/>
+
+      <geometry>
+        <cylinder radius="0.025" length="0.1675"/>
+      </geometry>
+
+      <material name="cylinder_body_inline">
+        <color rgba="0.27 0.29 0.33 1"/>
+      </material>
+    </visual>
+
+    <collision name="lift_actuator_collision">
+      <origin xyz="0 0 0.13475" rpy="0 0 0"/>
+
+      <geometry>
+        <cylinder radius="0.025" length="0.1675"/>
+      </geometry>
+    </collision>
+
+  </link>
+
+  <!-- ======================================= -->
+  <!-- HAI BANH CHU DONG                       -->
+  <!-- ======================================= -->
+
+  <xacro:macro name="drive_wheel" params="side ypos">
+
+    <link name="${side}_wheel_link">
+
+      <inertial>
+        <mass value="0.25"/>
+
+        <inertia
+          ixx="0.00008"
+          ixy="0"
+          ixz="0"
+          iyy="0.00014"
+          iyz="0"
+          izz="0.00008"/>
+      </inertial>
+
+      <visual>
+        <origin xyz="0 0 0"
+          rpy="${pi_val/2} 0 0"/>
+
+        <geometry>
+          <cylinder
+            radius="${wheel_radius}"
+            length="${wheel_width}"/>
+        </geometry>
+
+        <material name="wheel_color"/>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0"
+          rpy="${pi_val/2} 0 0"/>
+
+        <geometry>
+          <cylinder
+            radius="${wheel_radius}"
+            length="${wheel_width}"/>
+        </geometry>
+      </collision>
+
+    </link>
+
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${side}_wheel_link"/>
+
+      <origin
+        xyz="0 ${ypos} ${wheel_radius}"
+        rpy="0 0 0"/>
+
+      <axis xyz="0 1 0"/>
+      <dynamics damping="0.02" friction="0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:drive_wheel
+    side="left"
+    ypos="${wheel_y}"/>
+
+  <xacro:drive_wheel
+    side="right"
+    ypos="${-wheel_y}"/>
+
+  <!-- ======================================= -->
+  <!-- HAI BANH CAU TU DO                      -->
+  <!-- ======================================= -->
+
+  <xacro:macro name="caster" params="position xpos">
+
+    <link name="${position}_caster_link">
+
+      <inertial>
+        <mass value="0.10"/>
+
+        <inertia
+          ixx="0.00002"
+          ixy="0"
+          ixz="0"
+          iyy="0.00002"
+          iyz="0"
+          izz="0.00002"/>
+      </inertial>
+
+      <visual name="${position}_caster_visual">
+        <geometry>
+          <sphere radius="${caster_radius}"/>
+        </geometry>
+
+        <material name="${position}_caster_material">
+          <color rgba="0.65 0.69 0.72 1"/>
+        </material>
+      </visual>
+
+      <collision>
+        <geometry>
+          <sphere radius="${caster_radius}"/>
+        </geometry>
+      </collision>
+
+    </link>
+
+    <joint name="${position}_caster_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${position}_caster_link"/>
+
+      <origin
+        xyz="${xpos} 0 ${caster_radius}"
+        rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:caster
+    position="front"
+    xpos="${caster_x}"/>
+
+  <xacro:caster
+    position="rear"
+    xpos="${-caster_x}"/>
+
+  <!-- ======================================= -->
+  <!-- BAN NANG 140 X 140 MM                   -->
+  <!-- ======================================= -->
+
+  <link name="lift_link">
+
+    <inertial>
+      <mass value="0.70"/>
+
+      <inertia
+        ixx="0.002"
+        ixy="0"
+        ixz="0"
+        iyy="0.002"
+        iyz="0"
+        izz="0.003"/>
+    </inertial>
+
+    <visual name="lift_plate_visual">
+      <geometry>
+        <box size="${lift_length} ${lift_width} ${lift_thick}"/>
+      </geometry>
+
+      <material name="lift_color"/>
+    </visual>
+
+    <collision name="lift_plate_collision">
+      <geometry>
+        <box size="${lift_length} ${lift_width} ${lift_thick}"/>
+      </geometry>
+    </collision>
+
+    <!-- TY PISTON DI CHUYEN THEO LIFT JOINT -->
+
+    <visual name="lift_piston_rod_visual">
+      <origin xyz="0 0 -0.0425" rpy="0 0 0"/>
+
+      <geometry>
+        <cylinder radius="0.014" length="0.080"/>
+      </geometry>
+
+      <material name="piston_rod_inline">
+        <color rgba="0.82 0.86 0.90 1"/>
+      </material>
+    </visual>
+
+    <!-- Mat bich noi ty piston voi ban nang -->
+
+    <visual name="lift_piston_head_visual">
+      <origin xyz="0 0 -0.008" rpy="0 0 0"/>
+
+      <geometry>
+        <cylinder radius="0.021" length="0.006"/>
+      </geometry>
+
+      <material name="cylinder_body_inline">
+        <color rgba="0.27 0.29 0.33 1"/>
+      </material>
+    </visual>
+
+  </link>
+
+  <!-- ======================================= -->
+  <!-- KHOP NANG TINH TIEN                    -->
+  <!-- ======================================= -->
+
+  <joint name="lift_joint" type="prismatic">
+    <parent link="base_link"/>
+    <child link="lift_link"/>
+
+    <origin xyz="0 0 ${lift_z}" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+
+    <limit
+      lower="0.0"
+      upper="${lift_stroke}"
+      effort="180.0"
+      velocity="0.015"/>
+  </joint>
+
+  <!-- ======================================= -->
+  <!-- LIDAR LD14                              -->
+  <!-- ======================================= -->
+
+  <link name="laser_frame">
+
+    <inertial>
+      <mass value="0.10"/>
+
+      <inertia
+        ixx="0.00010"
+        ixy="0"
+        ixz="0"
+        iyy="0.00010"
+        iyz="0"
+        izz="0.00010"/>
+    </inertial>
+
+    <visual>
+      <geometry>
+        <cylinder radius="0.025" length="0.024"/>
+      </geometry>
+
+      <material name="dark"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <cylinder radius="0.025" length="0.024"/>
+      </geometry>
+    </collision>
+
+  </link>
+
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser_frame"/>
+
+    <origin xyz="${lidar_x} 0 ${lidar_z}" rpy="0 0 ${pi_val}"/>
+  </joint>
+
+  <!-- ======================================= -->
+  <!-- CAMERA OV9726                           -->
+  <!-- ======================================= -->
+
+  <link name="camera_link">
+
+    <inertial>
+      <mass value="0.05"/>
+
+      <inertia
+        ixx="0.00002"
+        ixy="0"
+        ixz="0"
+        iyy="0.00002"
+        iyz="0"
+        izz="0.00002"/>
+    </inertial>
+
+    <visual>
+      <geometry>
+        <box size="0.025 0.040 0.025"/>
+      </geometry>
+
+      <material name="dark"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <box size="0.025 0.040 0.025"/>
+      </geometry>
+    </collision>
+
+  </link>
+
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+
+    <origin xyz="${camera_x} 0 ${camera_z}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="camera_optical_frame"/>
+
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_optical_frame"/>
+
+    <origin
+      xyz="0 0 0"
+      rpy="${-pi_val/2} 0 ${-pi_val/2}"/>
+  </joint>
+
+  <!-- ======================================= -->
+  <!-- IMU MPU6050 / GY-521                     -->
+  <!-- ======================================= -->
+
+  <link name="imu_link">
+
+    <inertial>
+      <mass value="0.010"/>
+
+      <inertia
+        ixx="0.000001"
+        ixy="0"
+        ixz="0"
+        iyy="0.000001"
+        iyz="0"
+        izz="0.000001"/>
+    </inertial>
+
+    <visual name="imu_board_visual">
+      <geometry>
+        <box size="0.022 0.020 0.003"/>
+      </geometry>
+
+      <material name="imu_blue">
+        <color rgba="0.05 0.25 0.70 1"/>
+      </material>
+    </visual>
+
+  </link>
+
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+
+    <origin
+      xyz="${imu_x} ${imu_y} ${imu_z}"
+      rpy="${imu_roll} ${imu_pitch} ${imu_yaw}"/>
+  </joint>
+</robot>
+

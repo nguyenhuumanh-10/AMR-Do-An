@@ -1,0 +1,20 @@
+[Unit]
+Description=AMR Bluetooth gateway
+Wants=bluetooth.service
+After=bluetooth.service
+
+[Service]
+Type=exec
+User=orangepi
+WorkingDirectory=/home/orangepi/amr_bt
+Environment=ROS_LOCALHOST_ONLY=1
+Environment=ROS_DOMAIN_ID=0
+# Set the Bluetooth address for the authorized Windows client.
+# Environment=AMR_CONTROL_BT_ADDRESS=AA:BB:CC:DD:EE:FF
+ExecStart=/bin/bash -c 'source /opt/ros/humble/setup.bash && source /home/orangepi/amr_bt/install/setup.bash && exec ros2 run robot_bluetooth_gateway gateway --channel 22 --register-spp'
+Restart=always
+RestartSec=5s
+KillSignal=SIGINT
+
+[Install]
+WantedBy=multi-user.target

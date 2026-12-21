@@ -1,0 +1,84 @@
+virtual_warehouse:
+ 
+  wall_gap_m: 0.10
+  pallet_width_m: 0.46
+  pallet_inner_width_m: 0.36  # clear distance between inner faces of pallet legs
+  pallet_depth_m: 0.30
+  slot_pitch_m: 0.38
+  body_length_m: 0.30  # measured bare chassis
+  body_width_m: 0.278
+  robot_length_m: 0.38  # retained loaded navigation envelope
+  robot_width_m: 0.46  # loaded envelope: measured pallet width, not bare chassis
+  storage_standoff_m: 0.40
+  
+  
+  min_y_m: 0.65
+  warehouse_x_offset_m: 0.55
+  warehouse_x_gap_m: 0.20
+  warehouse_axes: home_y_plus
+  preferred_y_m: 1.00
+  backoff_step_m: 0.10
+
+layout:
+  pick_zone: upper_right
+  storage_b: upper_left
+  storage_a: lower_left
+  approach_to_storage: right_to_left
+
+pallet:
+  width_m: 0.46
+  depth_m: 0.30
+  gap_m: 0.05
+
+storage_standoff_m: 0.40
+
+# Diem robot dung lai de tim hang lan 2.
+# Phai dung TRUOC khi di qua khu lay pallet.
+observation_pose_home:
+  x: null
+  y: null
+  yaw: null
+
+# Tuy chon diem quan sat sau luot giao 1/2, de toi uu duong quay lai.
+# Chua co toa do do thuc te -> null = dung observation_pose_home.
+# KHONG tu gia dinh chuyen 2 ngan hon 1, chuyen 3 ngan hon 2.
+observation_pose_after_delivery:
+  '1': null
+  '2': null
+
+slots:
+  A11:
+    kind: hang_a
+    placement_index: 1
+    # Ben trong kho A - cat dau tien
+    robot_drop_pose:
+      x: null
+      y: null
+      yaw: null
+
+  A21:
+    kind: hang_a
+    placement_index: 2
+    # Ben ngoai kho A - cat thu hai
+    robot_drop_pose:
+      x: null
+      y: null
+      yaw: null
+
+  B11:
+    kind: hang_b
+    placement_index: 1
+    # Ben trong kho B - cat dau tien
+    robot_drop_pose:
+      x: null
+      y: null
+      yaw: null
+
+  B21:
+    kind: hang_b
+    placement_index: 2
+    # Ben ngoai kho B - cat thu hai
+    robot_drop_pose:
+      x: null
+      y: null
+      yaw: null

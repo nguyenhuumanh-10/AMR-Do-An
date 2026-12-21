@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="470" viewBox="0 0 1300 470">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17202a"/></marker></defs>
+<rect width="1300" height="470" fill="white"/>
+<g transform="translate(100 0)" font-family="DejaVu Sans, Arial, sans-serif" font-weight="normal" font-size="18" fill="#17202a" text-anchor="middle">
+<g stroke="#17202a" stroke-width="2.2" fill="white"><rect x="267" y="38" width="270" height="76" rx="3"/><rect x="267" y="169" width="270" height="76" rx="3"/><rect x="267" y="300" width="270" height="76" rx="3"/><rect x="697" y="169" width="156" height="76" rx="3"/><rect x="898" y="169" width="156" height="76" rx="3"/><rect x="878" y="349" width="195" height="65" rx="3"/><circle cx="174" cy="207" r="23"/><circle cx="611" cy="207" r="23"/></g>
+<g stroke="#17202a" stroke-width="2.2" fill="none" marker-end="url(#arrow)"><path d="M-72 207 H151"/><path d="M112 207 V76 H267"/><path d="M197 207 H267"/><path d="M537 76 H611 V184"/><path d="M537 207 H588"/><path d="M537 338 H611 V230"/><path d="M634 207 H697"/><path d="M853 207 H898"/><path d="M1054 207 H1168"/><path d="M976 245 V349"/><path d="M878 381.5 H174 V230"/><path d="M220 381.5 V338 H267"/></g>
+<g fill="#17202a"><circle cx="112" cy="207" r="4"/><circle cx="220" cy="381.5" r="4"/></g>
+<text x="20" y="174" font-size="17">Vận tốc đặt</text><text x="20" y="195" font-size="17" font-style="italic">vᵢ*</text>
+<text x="402" y="67">Feed-forward</text><text x="402" y="94">Kₛ sgn(vᵢ*) + Kᵥ vᵢ*</text>
+<text x="402" y="198">PI</text><text x="402" y="226">Kₚ eᵢ + Kᵢ ∫ eᵢ dt</text>
+<text x="402" y="329">Vi phân và lọc</text><text x="402" y="356" font-size="17">Tác động D trên vận tốc đo</text>
+<text x="174" y="213" font-size="20">Σ</text><text x="142" y="195">+</text><text x="155" y="251">−</text>
+<text x="232" y="194" font-style="italic">eᵢ</text>
+<text x="611" y="213" font-size="20">Σ</text><text x="591" y="170">+</text><text x="574" y="194">+</text><text x="590" y="257">−</text>
+<text x="665" y="195" font-style="italic">uᵢ</text>
+<text x="775" y="198">Mạch công suất</text><text x="775" y="225">PWM</text>
+<text x="976" y="198">Động cơ</text><text x="976" y="225">và bánh xe</text>
+<text x="1112" y="183">Vận tốc</text><text x="1112" y="199" font-style="italic">vᵢ</text>
+<text x="975" y="375">Encoder</text><text x="975" y="397">và tính vận tốc</text>
+<text x="675" y="405" font-size="17">Vận tốc đo vᵢ,meas</text>
+</g></svg>

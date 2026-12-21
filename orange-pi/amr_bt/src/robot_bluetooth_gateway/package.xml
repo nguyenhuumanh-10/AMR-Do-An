@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>robot_bluetooth_gateway</name>
+  <version>0.1.0</version>
+  <description>AMR telemetry and supervised control gateway for Bluetooth Classic SPP</description>
+  <maintainer email="amr@example.com">AMR project</maintainer>
+  <license>Proprietary</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>tf2_ros_py</exec_depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

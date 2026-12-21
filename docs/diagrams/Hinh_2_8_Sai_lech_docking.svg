@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="690" viewBox="0 0 1180 690">
+<defs>
+ <marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#222"/></marker>
+ <pattern id="hatch" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="11" fill="#f0f0f0"/><path d="M0 0 V11" stroke="#aaa" stroke-width="1"/></pattern>
+</defs>
+<rect width="1180" height="690" fill="#fff"/>
+<g font-family="Liberation Serif, Times New Roman, serif" font-size="25" font-weight="normal" fill="#111">
+ <!-- Pallet and opening -->
+ <rect x="760" y="88" width="330" height="62" fill="url(#hatch)" stroke="#222" stroke-width="2"/>
+ <rect x="760" y="510" width="330" height="62" fill="url(#hatch)" stroke="#222" stroke-width="2"/>
+ <text x="925" y="125" text-anchor="middle">Chân pallet</text>
+ <text x="925" y="549" text-anchor="middle">Chân pallet</text>
+ <text x="925" y="194" text-anchor="middle">Khe pallet</text>
+ <path d="M760 150 V510" fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="7 6"/>
+ <!-- Approach axis -->
+ <path d="M106 330 H1090" fill="none" stroke="#555" stroke-width="1.7" stroke-dasharray="13 6 2 6"/>
+ <text x="550" y="361" text-anchor="middle">Trục tiếp cận pallet</text>
+ <!-- Robot footprint and heading -->
+ <g transform="translate(330 220) rotate(20)">
+  <rect x="-114" y="-85" width="228" height="170" rx="4" fill="#fafafa" stroke="#222" stroke-width="2.3"/>
+  <path d="M0 0 H194" fill="none" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="-14" y="-42" text-anchor="middle">Robot</text>
+ </g>
+ <!-- Parallel heading reference and angle (counterclockwise) -->
+ <path d="M330 220 H534" stroke="#777" stroke-width="1.5" stroke-dasharray="7 6" fill="none"/>
+ <path d="M330 330 V220" stroke="#777" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+ <path d="M466.3 269.6 A145 145 0 0 0 475 220" fill="none" stroke="#222" stroke-width="1.8"/>
+ <path d="M475 220 L470.5 229 L479.5 229 Z" fill="#222"/>
+ <text x="493" y="249" font-style="italic">e<tspan font-size="18" dy="5">ψ</tspan></text>
+ <text x="519" y="302">Hướng robot</text>
+ <!-- Points -->
+ <circle cx="330" cy="220" r="4.8" fill="#222"/>
+ <text x="316" y="208" text-anchor="end" font-style="italic">p<tspan font-size="18" dy="5">r</tspan></text>
+ <circle cx="330" cy="330" r="3.5" fill="#555"/>
+ <circle cx="760" cy="150" r="4.5" fill="#222"/>
+ <text x="745" y="143" text-anchor="end" font-style="italic">p<tspan font-size="18" dy="5">L</tspan></text>
+ <circle cx="760" cy="510" r="4.5" fill="#222"/>
+ <text x="745" y="529" text-anchor="end" font-style="italic">p<tspan font-size="18" dy="5">R</tspan></text>
+ <circle cx="760" cy="330" r="4.8" fill="#222"/>
+ <text x="742" y="315" text-anchor="end" font-style="italic">p<tspan font-size="18" dy="5">c</tspan></text>
+ <!-- unit vectors -->
+ <path d="M760 330 H907 M760 330 V222" fill="none" stroke="#222" stroke-width="2.2" marker-end="url(#arr)"/>
+ <text x="908" y="316" font-style="italic">t</text>
+ <text x="777" y="233" font-style="italic">n</text><path d="M790 239 H802 M796 239 V229" stroke="#222" stroke-width="1.3" fill="none"/>
+ <!-- signed lateral projection -->
+ <g stroke="#555" stroke-width="1.25" fill="none">
+ <path d="M330 220 H96" stroke-dasharray="6 5"/>
+ <path d="M110 330 H96"/>
+ <path d="M330 343 V634 M760 576 V634"/>
+ </g>
+ <path d="M120 330 V220" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#arr)"/>
+ <text x="103" y="280" text-anchor="end" font-style="italic">e<tspan font-size="18" dy="5">y</tspan></text>
+ <!-- longitudinal projection -->
+ <path d="M330 613 H760" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#arr)"/>
+ <text x="545" y="599" text-anchor="middle" font-style="italic">e<tspan font-size="18" dy="5">s</tspan></text>
+</g>
+</svg>

@@ -1,0 +1,10 @@
+* text=auto
+*.sh text eol=lf
+*.service.example text eol=lf
+*.onnx binary
+*.nb binary
+*.fzz binary
+*.SLDASM binary
+*.SLDPRT binary
+*.pptx binary
+*.docx binary
