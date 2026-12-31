@@ -8,9 +8,8 @@ Robot kho hàng dùng Orange Pi 4 Pro chạy ROS 2 Humble, ESP32 điều khiển
 | [orange-pi/amr_ws](orange-pi/amr_ws/) | Các gói ROS 2 đang dùng và model nhận diện |
 | [orange-pi/amr_bt](orange-pi/amr_bt/) | Gateway Bluetooth SPP đang dùng |
 | [orange-pi/deploy](orange-pi/deploy/) | Script khởi động, bộ giám sát và hai mẫu dịch vụ systemd |
-| [esp32](esp32/) | Firmware `esp-nav2-final` và sketch thử cơ cấu `testnangha` |
+| [esp32](esp32/) | Firmware `esp-nav2-final` |
 | [hardware](hardware/) | Mô hình SolidWorks và sơ đồ dây Fritzing |
-| [docs](docs/) | Slide bảo vệ, báo cáo, sơ đồ hệ thống và bản vẽ Draw.io |
 
 ## App Windows
 
