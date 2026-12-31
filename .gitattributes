@@ -8,3 +8,4 @@
 *.SLDPRT binary
 *.pptx binary
 *.docx binary
+video[[:space:]]chạy.mp4 filter=lfs diff=lfs merge=lfs -text
