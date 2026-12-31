@@ -8,9 +8,8 @@ Robot kho hàng dùng Orange Pi 4 Pro chạy ROS 2 Humble, ESP32 điều khiển
 | [orange-pi/amr_ws](orange-pi/amr_ws/) | Các gói ROS 2 đang dùng và model nhận diện |
 | [orange-pi/amr_bt](orange-pi/amr_bt/) | Gateway Bluetooth SPP đang dùng |
 | [orange-pi/deploy](orange-pi/deploy/) | Script khởi động, bộ giám sát và hai mẫu dịch vụ systemd |
-| [esp32](esp32/) | Firmware `esp-nav2-final` và sketch thử cơ cấu `testnangha` |
+| [esp32](esp32/) | Firmware `esp-nav2-final` |
 | [hardware](hardware/) | Mô hình SolidWorks và sơ đồ dây Fritzing |
-| [docs](docs/) | Slide bảo vệ, báo cáo, sơ đồ hệ thống và bản vẽ Draw.io |
 
 ## App Windows
 
@@ -57,6 +56,4 @@ Kiểm tra đường dẫn USB, camera, model và cấu hình vùng chạy trư�
 
 Mở [esp-nav2-final.ino](esp32/esp-nav2-final/esp-nav2-final.ino) trong Arduino IDE và chọn **ESP32 Dev Module**. Phiên bản Arduino-ESP32 đã dùng là **3.3.12**. Bản này giữ lệnh thêm 50 ms từ lần đầu công tắc MIN hoặc MAX tác động, sau đó tắt driver và báo ngay kết quả cho Pi.
 
-[testnangha.ino](esp32/testnangha/testnangha.ino) là sketch thử riêng. Dùng Serial Monitor 115200 baud với các lệnh `UP MAX`, `DOWN MAX`, `DOWN EXTRA`, `STATUS` và `STOP`. `DOWN EXTRA` dành cho bộ xy lanh đã xác nhận có cơ chế tự ngắt cuối hành trình bên trong.
 
-Giữ nguyên các thông báo giấy phép trong những gói thư viện đi kèm. Báo cáo và slide trong `docs/` có thông tin tác giả của đồ án.
